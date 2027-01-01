@@ -1,45 +1,155 @@
 digraph Stories {
- graph [rankdir=LR,bgcolor="transparent",nodesep=.10,pad=0.03,ranksep=.28]
+ graph [rankdir=LR,bgcolor="transparent",nodesep=.08,pad=0.03,ranksep=.28]
  node [fontname="DejaVu Sans",fontsize=13,style=filled,color="#42778A",fontcolor="#153452",height=.45]
  edge [fontname="DejaVu Sans",fontsize=12,color="#347075",fontcolor="#16465C",arrowsize=.7]
+ subgraph cluster_path14 {
+  sortv=15; margin=6; color="#D8E4EA"
+  role14 [shape=ellipse,label="Guest",fillcolor="#FFF0DC"]
+  item14 [shape=note,label="Action 9 signed out",fillcolor="#F1F7FB"]
+  app14 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result14 [shape=note,label="Login",fillcolor="#F1F7FB"]
+  role14 -> item14 [label="1. tries"]
+  item14 -> app14
+  app14 -> result14 [label="2. requires"]
+ }
+ subgraph cluster_path13 {
+  sortv=14; margin=6; color="#D8E4EA"
+  role13 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
+  item13 [shape=note,label="Foreign task ID",fillcolor="#F1F7FB"]
+  app13 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result13 [shape=note,label="Item not found",fillcolor="#F1F7FB"]
+  role13 -> item13 [label="1. uses"]
+  item13 -> app13
+  app13 -> result13 [label="2. shows"]
+ }
+ subgraph cluster_path12 {
+  sortv=13; margin=6; color="#D8E4EA"
+  role12 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
+  item12 [shape=note,label="Missing task ID",fillcolor="#F1F7FB"]
+  app12 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result12 [shape=note,label="Item not found",fillcolor="#F1F7FB"]
+  role12 -> item12 [label="1. uses"]
+  item12 -> app12
+  app12 -> result12 [label="2. shows"]
+ }
+ subgraph cluster_path11 {
+  sortv=12; margin=6; color="#D8E4EA"
+  role11 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
+  item11 [shape=note,label="Past deadline",fillcolor="#F1F7FB"]
+  app11 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result11 [shape=note,label="All old fields",fillcolor="#F1F7FB"]
+  role11 -> item11 [label="1. enters"]
+  item11 -> app11
+  app11 -> result11 [label="2. keeps"]
+ }
+ subgraph cluster_path10 {
+  sortv=11; margin=6; color="#D8E4EA"
+  role10 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
+  item10 [shape=note,label="Invalid date",fillcolor="#F1F7FB"]
+  app10 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result10 [shape=note,label="All old fields",fillcolor="#F1F7FB"]
+  role10 -> item10 [label="1. enters"]
+  item10 -> app10
+  app10 -> result10 [label="2. keeps"]
+ }
+ subgraph cluster_path9 {
+  sortv=10; margin=6; color="#D8E4EA"
+  role9 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
+  item9 [shape=note,label="Invalid priority",fillcolor="#F1F7FB"]
+  app9 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result9 [shape=note,label="All old fields",fillcolor="#F1F7FB"]
+  role9 -> item9 [label="1. chooses"]
+  item9 -> app9
+  app9 -> result9 [label="2. keeps"]
+ }
+ subgraph cluster_path8 {
+  sortv=9; margin=6; color="#D8E4EA"
+  role8 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
+  item8 [shape=note,label="Over 80 characters",fillcolor="#F1F7FB"]
+  app8 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result8 [shape=note,label="All old fields",fillcolor="#F1F7FB"]
+  role8 -> item8 [label="1. enters"]
+  item8 -> app8
+  app8 -> result8 [label="2. keeps"]
+ }
+ subgraph cluster_path7 {
+  sortv=8; margin=6; color="#D8E4EA"
+  role7 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
+  item7 [shape=note,label="Blank title",fillcolor="#F1F7FB"]
+  app7 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result7 [shape=note,label="All old fields",fillcolor="#F1F7FB"]
+  role7 -> item7 [label="1. enters"]
+  item7 -> app7
+  app7 -> result7 [label="2. keeps"]
+ }
+ subgraph cluster_path6 {
+  sortv=7; margin=6; color="#D8E4EA"
+  role6 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
+  item6 [shape=note,label="Completed task",fillcolor="#F1F7FB"]
+  app6 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result6 [shape=note,label="Original task",fillcolor="#F1F7FB"]
+  role6 -> item6 [label="1. edits"]
+  item6 -> app6
+  app6 -> result6 [label="2. keeps"]
+ }
+ subgraph cluster_path5 {
+  sortv=6; margin=6; color="#D8E4EA"
+  role5 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
+  item5 [shape=note,label="Several valid fields",fillcolor="#F1F7FB"]
+  app5 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result5 [shape=note,label="One replacement",fillcolor="#F1F7FB"]
+  role5 -> item5 [label="1. edits"]
+  item5 -> app5
+  app5 -> result5 [label="2. saves"]
+ }
+ subgraph cluster_path4 {
+  sortv=5; margin=6; color="#D8E4EA"
+  role4 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
+  item4 [shape=note,label="Date during edit",fillcolor="#F1F7FB"]
+  app4 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result4 [shape=note,label="Original deadline",fillcolor="#F1F7FB"]
+  role4 -> item4 [label="1. skips"]
+  item4 -> app4
+  app4 -> result4 [label="2. retains"]
+ }
  subgraph cluster_path3 {
-  sortv=4; margin=9; color="#D8E4EA"
+  sortv=4; margin=6; color="#D8E4EA"
   role3 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
-  item3 [shape=note,label="One invalid change",fillcolor="#F1F7FB"]
+  item3 [shape=note,label="Due date",fillcolor="#F1F7FB"]
   app3 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
-  result3 [shape=note,label="All original fields",fillcolor="#F1F7FB"]
-  role3 -> item3 [label="1. enters"]
+  result3 [shape=note,label="Deadline only",fillcolor="#F1F7FB"]
+  role3 -> item3 [label="1. clears"]
   item3 -> app3
-  app3 -> result3 [label="2. keeps"]
+  app3 -> result3 [label="2. removes"]
  }
  subgraph cluster_path2 {
-  sortv=3; margin=9; color="#D8E4EA"
+  sortv=3; margin=6; color="#D8E4EA"
   role2 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
-  item2 [shape=note,label="Completed task",fillcolor="#F1F7FB"]
+  item2 [shape=note,label="New valid date",fillcolor="#F1F7FB"]
   app2 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
-  result2 [shape=note,label="Original task",fillcolor="#F1F7FB"]
-  role2 -> item2 [label="1. edits"]
+  result2 [shape=note,label="Deadline",fillcolor="#F1F7FB"]
+  role2 -> item2 [label="1. sets"]
   item2 -> app2
-  app2 -> result2 [label="2. keeps"]
+  app2 -> result2 [label="2. updates"]
  }
  subgraph cluster_path1 {
-  sortv=2; margin=9; color="#D8E4EA"
+  sortv=2; margin=6; color="#D8E4EA"
   role1 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
-  item1 [shape=note,label="Due date",fillcolor="#F1F7FB"]
+  item1 [shape=note,label="Priority",fillcolor="#F1F7FB"]
   app1 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
-  result1 [shape=note,label="Undated task",fillcolor="#F1F7FB"]
-  role1 -> item1 [label="1. clears"]
+  result1 [shape=note,label="Priority only",fillcolor="#F1F7FB"]
+  role1 -> item1 [label="1. changes"]
   item1 -> app1
-  app1 -> result1 [label="2. keeps"]
+  app1 -> result1 [label="2. updates"]
  }
  subgraph cluster_path0 {
-  sortv=1; margin=9; color="#D8E4EA"
+  sortv=1; margin=6; color="#D8E4EA"
   role0 [shape=ellipse,label="User",fillcolor="#DCF3ED"]
-  item0 [shape=note,label="Open task fields",fillcolor="#F1F7FB"]
+  item0 [shape=note,label="Open task title",fillcolor="#F1F7FB"]
   app0 [shape=ellipse,label="To Do",fillcolor="#DCF3ED"]
-  result0 [shape=note,label="Validated details",fillcolor="#F1F7FB"]
-  role0 -> item0 [label="1. updates"]
+  result0 [shape=note,label="Title only",fillcolor="#F1F7FB"]
+  role0 -> item0 [label="1. edits"]
   item0 -> app0
-  app0 -> result0 [label="2. saves"]
+  app0 -> result0 [label="2. updates"]
  }
 }

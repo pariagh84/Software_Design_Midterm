@@ -1,9 +1,29 @@
 digraph Stories {
- graph [rankdir=LR,bgcolor="transparent",nodesep=.10,pad=0.03,ranksep=.28]
+ graph [rankdir=LR,bgcolor="transparent",nodesep=.08,pad=0.03,ranksep=.28]
  node [fontname="DejaVu Sans",fontsize=13,style=filled,color="#42778A",fontcolor="#153452",height=.45]
  edge [fontname="DejaVu Sans",fontsize=12,color="#347075",fontcolor="#16465C",arrowsize=.7]
+ subgraph cluster_path4 {
+  sortv=5; margin=6; color="#D8E4EA"
+  role4 [shape=ellipse,label="Guest",fillcolor="#FFF0DC"]
+  item4 [shape=note,label="Action 5 signed out",fillcolor="#F1F7FB"]
+  app4 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result4 [shape=note,label="Login",fillcolor="#F1F7FB"]
+  role4 -> item4 [label="1. tries"]
+  item4 -> app4
+  app4 -> result4 [label="2. requires"]
+ }
+ subgraph cluster_path3 {
+  sortv=4; margin=6; color="#D8E4EA"
+  role3 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
+  item3 [shape=note,label="All tasks done",fillcolor="#F1F7FB"]
+  app3 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result3 [shape=note,label="Zero open tasks",fillcolor="#F1F7FB"]
+  role3 -> item3 [label="1. opens"]
+  item3 -> app3
+  app3 -> result3 [label="2. shows"]
+ }
  subgraph cluster_path2 {
-  sortv=3; margin=9; color="#D8E4EA"
+  sortv=3; margin=6; color="#D8E4EA"
   role2 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
   item2 [shape=note,label="List with no tasks",fillcolor="#F1F7FB"]
   app2 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
@@ -13,7 +33,7 @@ digraph Stories {
   app2 -> result2 [label="2. shows"]
  }
  subgraph cluster_path1 {
-  sortv=2; margin=9; color="#D8E4EA"
+  sortv=2; margin=6; color="#D8E4EA"
   role1 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
   item1 [shape=note,label="Empty list collection",fillcolor="#F1F7FB"]
   app1 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
@@ -23,9 +43,9 @@ digraph Stories {
   app1 -> result1 [label="2. shows"]
  }
  subgraph cluster_path0 {
-  sortv=1; margin=9; color="#D8E4EA"
+  sortv=1; margin=6; color="#D8E4EA"
   role0 [shape=ellipse,label="User",fillcolor="#DCF3ED"]
-  item0 [shape=note,label="List overview",fillcolor="#F1F7FB"]
+  item0 [shape=note,label="Lists with open tasks",fillcolor="#F1F7FB"]
   app0 [shape=ellipse,label="To Do",fillcolor="#DCF3ED"]
   result0 [shape=note,label="IDs, names, open counts",fillcolor="#F1F7FB"]
   role0 -> item0 [label="1. opens"]

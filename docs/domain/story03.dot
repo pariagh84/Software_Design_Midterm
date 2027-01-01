@@ -1,9 +1,9 @@
 digraph Stories {
- graph [rankdir=LR,bgcolor="transparent",nodesep=.10,pad=0.03,ranksep=.28]
+ graph [rankdir=LR,bgcolor="transparent",nodesep=.08,pad=0.03,ranksep=.28]
  node [fontname="DejaVu Sans",fontsize=13,style=filled,color="#42778A",fontcolor="#153452",height=.45]
  edge [fontname="DejaVu Sans",fontsize=12,color="#347075",fontcolor="#16465C",arrowsize=.7]
  subgraph cluster_path1 {
-  sortv=2; margin=9; color="#D8E4EA"
+  sortv=2; margin=6; color="#D8E4EA"
   role1 [shape=ellipse,label="Guest",fillcolor="#FFF0DC"]
   item1 [shape=note,label="Logout as guest",fillcolor="#F1F7FB"]
   app1 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
@@ -13,7 +13,7 @@ digraph Stories {
   app1 -> result1 [label="2. shows"]
  }
  subgraph cluster_path0 {
-  sortv=1; margin=9; color="#D8E4EA"
+  sortv=1; margin=6; color="#D8E4EA"
   role0 [shape=ellipse,label="User",fillcolor="#DCF3ED"]
   item0 [shape=note,label="Personal session",fillcolor="#F1F7FB"]
   app0 [shape=ellipse,label="To Do",fillcolor="#DCF3ED"]
