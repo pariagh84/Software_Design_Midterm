@@ -126,7 +126,7 @@ public final class Planner {
             default -> throw new IllegalArgumentException("اولویت نامعتبر است");
         };
         LocalDate due = null;
-        if (date != null && !date.isBlank()) {
+        if (date != null && !date.isEmpty()) {
             try {
                 due = LocalDate.parse(date.strip());
             } catch (DateTimeParseException ex) {

@@ -2,11 +2,11 @@ package todo;
 
 import java.time.Clock;
 import todo.cli.ConsoleUi;
-import todo.service.Planner;
-import todo.service.AuthService;
 import todo.memory.MemoryAccountRepository;
 import todo.memory.MemoryTaskListRepository;
 import todo.memory.MemoryTaskRepository;
+import todo.service.AuthService;
+import todo.service.Planner;
 
 public final class Main {
     private Main() {}
