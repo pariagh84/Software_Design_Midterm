@@ -1,0 +1,26 @@
+digraph G {
+ graph [bgcolor="transparent",pad=0.15,nodesep=.32,ranksep=.46]
+ node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#ECF5FB",color="#346587",fontcolor="#123150",margin="0.16,0.11"]
+ edge [fontname="DejaVu Sans",fontsize=10,color="#42778A",fontcolor="#154960",arrowsize=.75]
+start [shape=circle,style=filled,fillcolor=black,label="",width=.18]
+end [shape=doublecircle,label="",width=.2,fillcolor=black]
+start -> "Check session" -> "Signed in?"
+node [shape=diamond]
+"Signed in?" [shape=diamond]
+"Owns task?"
+"Open?"
+"All new fields valid?"
+node [shape=box]
+"Signed in?" -> "Require login" [label="no"]
+"Signed in?" -> "Look up task and list" [label="yes"]
+"Look up task and list" -> "Owns task?"
+"Owns task?" -> "مورد یافت نشد" [label="no"]
+"Owns task?" -> "Parse proposed details" [label="yes"]
+"Parse proposed details" -> "All new fields valid?"
+"All new fields valid?" -> "Open?" [label="yes"]
+"Open?" -> "Save one replacement" [label="yes"]
+"Open?" -> "Reject edit" [label="no"]
+"All new fields valid?" -> "Reject edit" [label="no"]
+{"Require login" "مورد یافت نشد" "Reject edit" "Save one replacement"} -> end
+
+}

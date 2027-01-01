@@ -1,0 +1,16 @@
+digraph G {
+ graph [bgcolor="transparent",pad=0.15,nodesep=.32,ranksep=.46]
+ node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#ECF5FB",color="#346587",fontcolor="#123150",margin="0.16,0.11"]
+ edge [fontname="DejaVu Sans",fontsize=10,color="#42778A",fontcolor="#154960",arrowsize=.75]
+subgraph cluster_device {
+label="«device» Personal computer";color="#48748A";fontname="DejaVu Sans"
+terminal [label="«execution environment» Terminal",shape=box3d]
+subgraph cluster_jvm {
+label="«execution environment» Java 21 JVM"
+app [shape=note,label="«artifact» out/todo/*.class (incl. subpackages)"]
+heap [shape=box3d,label="«memory» JVM heap • session + three maps"]
+app -> heap [label="process lifetime"]
+}
+terminal -> app [dir=both,label="UTF-8 stdin / stdout"]
+}
+}

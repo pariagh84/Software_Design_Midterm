@@ -1,0 +1,17 @@
+digraph G {
+ graph [bgcolor="transparent",pad=0.15,nodesep=.32,ranksep=.46]
+ node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#ECF5FB",color="#346587",fontcolor="#123150",margin="0.16,0.11"]
+ edge [fontname="DejaVu Sans",fontsize=10,color="#42778A",fontcolor="#154960",arrowsize=.75]
+node [shape=component]
+Main -> "cli • ConsoleUi" [label="wires"]
+"cli • ConsoleUi" -> "service • Planner + AuthService"
+"service • Planner + AuthService" -> "repository • interfaces" [label="requires"]
+"memory • map adapters" -> "repository • interfaces" [style=dashed,arrowhead=empty,label="implements"]
+Main -> "memory • map adapters" [label="creates"]
+"service • Planner + AuthService" -> model
+"repository • interfaces" -> model
+"cli • ConsoleUi" -> model [label="renders"]
+"memory • map adapters" -> "error • RepositoryException"
+"cli • ConsoleUi" -> "error • RepositoryException"
+
+}

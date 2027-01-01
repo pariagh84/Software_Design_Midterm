@@ -1,0 +1,19 @@
+digraph G {
+ graph [bgcolor="transparent",pad=0.15,nodesep=.32,ranksep=.46]
+ node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#ECF5FB",color="#346587",fontcolor="#123150",margin="0.16,0.11"]
+ edge [fontname="DejaVu Sans",fontsize=10,color="#42778A",fontcolor="#154960",arrowsize=.75]
+node [shape=plain,style=""]
+owner [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="7" BGCOLOR="#EAF4FA"><TR><TD><U>owner : Account</U></TD></TR><TR><TD>id = 1<BR/>username = paria<BR/>password = hash1</TD></TR></TABLE>>]
+hash1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="7" BGCOLOR="#EAF4FA"><TR><TD><U>hash1 : PasswordHash</U></TD></TR><TR><TD>salt = [hidden]<BR/>digest = [hidden]</TD></TR></TABLE>>]
+work [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="7" BGCOLOR="#EAF4FA"><TR><TD><U>work : TaskList</U></TD></TR><TR><TD>id = 1<BR/>ownerId = 1<BR/>name = work</TD></TR></TABLE>>]
+read [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="7" BGCOLOR="#EAF4FA"><TR><TD><U>read : Task</U></TD></TR><TR><TD>id = 1<BR/>listId = 1<BR/>done = true</TD></TR></TABLE>>]
+info [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="7" BGCOLOR="#EAF4FA"><TR><TD><U>info : Details</U></TD></TR><TR><TD>title = read<BR/>priority = HIGH<BR/>due = 2099-12-31</TD></TR></TABLE>>]
+row [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="7" BGCOLOR="#EAF4FA"><TR><TD><U>row : Planner.Summary</U></TD></TR><TR><TD>remaining = 0</TD></TR></TABLE>>]
+edge [dir=none]
+owner -> hash1
+owner -> work
+work -> read
+read -> info
+row -> work
+
+}
