@@ -31,7 +31,7 @@ public final class AuthService {
 
     public void login(String name, String password) {
         requireGuest();
-        Account account = accounts.find(name.strip()).orElse(null);
+        Account account = accounts.find(Rules.strip(name)).orElse(null);
         if (account == null || !account.password().matches(password)) {
             throw new IllegalArgumentException("نام کاربری یا رمز عبور اشتباه است");
         }
@@ -49,5 +49,4 @@ public final class AuthService {
         }
         return current.id();
     }
-
 }

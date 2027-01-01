@@ -2,10 +2,10 @@ package todo.cli;
 
 import java.util.NoSuchElementException;
 import java.util.Scanner;
+import todo.error.RepositoryException;
 import todo.model.Details;
 import todo.model.Task;
 import todo.service.Planner;
-import todo.error.RepositoryException;
 
 public final class ConsoleUi {
     private final Planner planner;
@@ -25,7 +25,15 @@ public final class ConsoleUi {
         if (System.console() == null) {
             return ask("رمز عبور");
         }
-        return new String(System.console().readPassword("رمز عبور > "));
+        char[] value = System.console().readPassword("رمز عبور > ");
+        if (value == null) {
+            throw new NoSuchElementException();
+        }
+        try {
+            return new String(value);
+        } finally {
+            java.util.Arrays.fill(value, (char) 0);
+        }
     }
 
     private long id(String type) {
