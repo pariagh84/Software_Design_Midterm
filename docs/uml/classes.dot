@@ -1,0 +1,19 @@
+digraph G {
+ graph [bgcolor="transparent",pad=0.15,nodesep=.32,ranksep=.46]
+ node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#ECF5FB",color="#346587",fontcolor="#123150",margin="0.16,0.11"]
+ edge [fontname="DejaVu Sans",fontsize=10,color="#42778A",fontcolor="#154960",arrowsize=.75]
+node [shape=record,style=filled]
+m [label="{Main|+ create(clock: Clock): Planner\l+ main(args: String[]): void\l}"]
+ui [label="{ConsoleUi|− planner: Planner\l− input: Scanner\l|+ run(): void\l− execute(choice: String): void\l}"]
+p [label="{Planner|− clock: Clock\l− auth: AuthService\l− lists: TaskListRepository\l− tasks: TaskRepository\l|+ register(name, password): void\l+ login(name, password): void\l+ logout(): void\l+ userId(): long\l+ createList(name: String): long\l+ summaries(): List[Summary]\l+ deleteList(id): void\l+ add(listId, title, priority, date): long\l+ tasks(listId): List[Task]\l+ ownedTask(id): Task\l+ edit(id, title, priority, date): void\l+ status(id, done: boolean): void\l+ delete(id, confirmed: boolean): void\l+ overdue(): List[Late]\l}"]
+a [label="{AuthService|− accounts: AccountRepository\l− current: Account [0..1]\l|+ register(name, password): void\l+ login(name, password): void\l+ logout(): void\l+ userId(): long\l}"]
+dto [label="{«record» Planner.Summary|list: TaskList\lremaining: long\l}"]
+late [label="{«record» Planner.Late|listName: String\ltask: Task\l}"]
+m -> ui [style=dashed,label="creates"]
+m -> p [style=dashed,label="creates"]
+ui -> p [label="1"]
+p -> a [label="1"]
+p -> dto [style=dashed]
+p -> late [style=dashed]
+
+}
