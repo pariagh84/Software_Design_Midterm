@@ -1,7 +1,7 @@
 digraph G {
- graph [bgcolor="transparent",pad=0.15,nodesep=.32,ranksep=.46]
+ graph [bgcolor="transparent",pad=0.15,nodesep=.32,ranksep=.72]
  node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#ECF5FB",color="#346587",fontcolor="#123150",margin="0.16,0.11"]
- edge [fontname="DejaVu Sans",fontsize=10,color="#42778A",fontcolor="#154960",arrowsize=.75]
+ edge [fontname="DejaVu Sans",fontsize=10,color="#42778A",fontcolor="#154960",arrowsize=.75,labelangle=52]
 node [shape=record,style=filled]
 u [label="{«entity» Account|id: long\lusername: String\lpassword: PasswordHash\l|id(): long\lusername(): String\lpassword(): PasswordHash\l}"]
 p [label="{«value» PasswordHash|salt: String\ldigest: String\l|create(raw: String): PasswordHash\lmatches(raw: String): boolean\l}"]
@@ -9,10 +9,10 @@ l [label="{«entity» TaskList|id: long\lownerId: long\lname: String\l|id(): lon
 t [label="{«entity» Task|id: long\llistId: long\ldetails: Details\ldone: boolean\l|id(): long\llistId(): long\ldetails(): Details\ldone(): boolean\ledit(d: Details): Task\lchangeStatus(value: boolean): Task\lisOverdue(today: LocalDate): boolean\l}"]
 d [label="{«value» Details|title: String\lpriority: Priority\ldue: LocalDate [0..1]\l|title(): String\lpriority(): Priority\ldue(): LocalDate\lvalidateDate(today: LocalDate): void\l}"]
 r [label="{«enum» Priority|LOW, MEDIUM, HIGH}"]
-u -> p [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="1",labeldistance=1.7]
-u -> l [taillabel="1",headlabel="0..*",label="owns",labeldistance=1.6]
-l -> t [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="0..*",label="contains",labeldistance=1.6]
-t -> d [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="1",labeldistance=1.7]
-d -> r [taillabel="0..*",headlabel="1",label="uses",labeldistance=1.7]
+u -> p [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="1",labeldistance=2.1]
+u -> l [taillabel="1",headlabel="0..*",label="owns",labelangle=18,labeldistance=1.6]
+l -> t [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="0..*",label="contains",labeldistance=2.3]
+t -> d [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="1",labeldistance=2.1]
+d -> r [taillabel="0..*",headlabel="1",label="uses",labeldistance=2.1]
 
 }
