@@ -3,9 +3,9 @@ package todo.memory;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+import todo.error.RepositoryException;
 import todo.model.Account;
 import todo.repository.AccountRepository;
-import todo.error.RepositoryException;
 
 public final class MemoryAccountRepository implements AccountRepository {
     private final Map<String, Account> rows = new LinkedHashMap<>();
@@ -27,8 +27,6 @@ public final class MemoryAccountRepository implements AccountRepository {
             throw new RepositoryException();
         }
         rows.put(value.username(), value);
-        if (value.id() == nextId) {
-            nextId++;
-        }
+        nextId++;
     }
 }

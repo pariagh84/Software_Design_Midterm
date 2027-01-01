@@ -11,7 +11,7 @@ public record PasswordHash(String salt, String digest) {
     private static final int ITERATIONS = 600_000;
 
     public static PasswordHash create(String raw) {
-        if (raw == null || raw.isBlank() || raw.codePointCount(0, raw.length()) < 8) {
+        if (Rules.strip(raw).isEmpty() || raw.codePointCount(0, raw.length()) < 8) {
             throw new IllegalArgumentException("رمز عبور باید حداقل ۸ نویسه باشد");
         }
         byte[] salt = new byte[16];
