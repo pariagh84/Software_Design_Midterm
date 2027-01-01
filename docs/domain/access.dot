@@ -1,0 +1,13 @@
+digraph Access {
+ rankdir=LR
+ node [shape=ellipse]
+ app [label="To Do"]
+ app -> session [label="1. checks"]
+ session [shape=note,label="Session (4–12)"]
+ app -> login [label="2a. requires if guest"]
+ login [shape=note,label="Sign in"]
+ app -> target [label="2b. checks if signed in"]
+ target [shape=note,label="Owned ID (6–11)"]
+ app -> message [label="3. returns for missing or foreign ID"]
+ message [shape=note,label="مورد یافت نشد"]
+}
