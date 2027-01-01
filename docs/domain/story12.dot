@@ -1,0 +1,22 @@
+digraph G {
+ graph [bgcolor="transparent",pad=0.15,nodesep=.32,ranksep=.46]
+ node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#ECF5FB",color="#346587",fontcolor="#123150",margin="0.16,0.11"]
+ edge [fontname="DejaVu Sans",fontsize=10,color="#42778A",fontcolor="#154960",arrowsize=.75]
+rankdir=LR
+ a [shape=ellipse,label="User",fillcolor="#CEF1E6"]
+ b [shape=note,label="Overdue report"]
+ c [shape=ellipse,label="To Do",fillcolor="#CEF1E6"]
+ d [shape=note,label="Open tasks by date and ID"]
+ a -> b [label="1. requests"]
+ b -> c [label="2. To Do validates" dir=back]
+ c -> d [label="3. orders"]
+ subgraph cluster_alt {
+ label="Alternative 12 • no data change";color="#DBA477";fontname="DejaVu Sans"
+ x [shape=ellipse,label="To Do",fillcolor="#FFF1DC"]
+ y [label="No overdue tasks",shape=note]
+ z [label="Show empty message",shape=note]
+ x -> y [label="1. detects"]
+ x -> z [label="2. responds"]
+ }
+ 
+}
