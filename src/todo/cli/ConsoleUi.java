@@ -5,6 +5,7 @@ import java.util.Scanner;
 import todo.model.Details;
 import todo.model.Task;
 import todo.service.Planner;
+import todo.error.RepositoryException;
 
 public final class ConsoleUi {
     private final Planner planner;
@@ -60,7 +61,7 @@ public final class ConsoleUi {
                     return;
                 }
                 execute(choice);
-            } catch (IllegalArgumentException ex) {
+            } catch (IllegalArgumentException | RepositoryException ex) {
                 System.out.println(ex.getMessage());
             } catch (NoSuchElementException ex) {
                 return;
