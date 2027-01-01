@@ -1,22 +1,35 @@
-digraph G {
- graph [bgcolor="transparent",pad=0.15,nodesep=.32,ranksep=.46]
- node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#ECF5FB",color="#346587",fontcolor="#123150",margin="0.16,0.11"]
- edge [fontname="DejaVu Sans",fontsize=10,color="#42778A",fontcolor="#154960",arrowsize=.75]
-rankdir=LR
- a [shape=ellipse,label="User",fillcolor="#CEF1E6"]
- b [shape=note,label="Task removal"]
- c [shape=ellipse,label="To Do",fillcolor="#CEF1E6"]
- d [shape=note,label="Selected task"]
- a -> b [label="1. confirms"]
- b -> c [label="2. To Do validates" dir=back]
- c -> d [label="3. deletes"]
- subgraph cluster_alt {
- label="Alternative 11 • no data change";color="#DBA477";fontname="DejaVu Sans"
- x [shape=ellipse,label="To Do",fillcolor="#FFF1DC"]
- y [label="Cancellation",shape=note]
- z [label="Retain task",shape=note]
- x -> y [label="1. detects"]
- x -> z [label="2. responds"]
+digraph Stories {
+ graph [rankdir=LR,bgcolor="transparent",nodesep=.10,pad=0.03,ranksep=.28]
+ node [fontname="DejaVu Sans",fontsize=13,style=filled,color="#42778A",fontcolor="#153452",height=.45]
+ edge [fontname="DejaVu Sans",fontsize=12,color="#347075",fontcolor="#16465C",arrowsize=.7]
+ subgraph cluster_path2 {
+  sortv=3; margin=9; color="#D8E4EA"
+  role2 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
+  item2 [shape=note,label="Task deletion",fillcolor="#F1F7FB"]
+  app2 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result2 [shape=note,label="Selected task",fillcolor="#F1F7FB"]
+  role2 -> item2 [label="1. cancels"]
+  item2 -> app2
+  app2 -> result2 [label="2. keeps"]
  }
- 
+ subgraph cluster_path1 {
+  sortv=2; margin=9; color="#D8E4EA"
+  role1 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
+  item1 [shape=note,label="Done task deletion",fillcolor="#F1F7FB"]
+  app1 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result1 [shape=note,label="Selected task",fillcolor="#F1F7FB"]
+  role1 -> item1 [label="1. confirms"]
+  item1 -> app1
+  app1 -> result1 [label="2. removes"]
+ }
+ subgraph cluster_path0 {
+  sortv=1; margin=9; color="#D8E4EA"
+  role0 [shape=ellipse,label="User",fillcolor="#DCF3ED"]
+  item0 [shape=note,label="Open task deletion",fillcolor="#F1F7FB"]
+  app0 [shape=ellipse,label="To Do",fillcolor="#DCF3ED"]
+  result0 [shape=note,label="Selected task",fillcolor="#F1F7FB"]
+  role0 -> item0 [label="1. confirms"]
+  item0 -> app0
+  app0 -> result0 [label="2. removes"]
+ }
 }

@@ -3,14 +3,14 @@ digraph G {
  node [fontname="DejaVu Sans",fontsize=12,shape=box,style="rounded,filled",fillcolor="#ECF5FB",color="#346587",fontcolor="#123150",margin="0.16,0.11"]
  edge [fontname="DejaVu Sans",fontsize=10,color="#42778A",fontcolor="#154960",arrowsize=.75]
 start [shape=circle,style=filled,fillcolor=black,label="",width=.18]
-end [shape=doublecircle,label="",width=.2,fillcolor=black]
-start -> "Check session" -> "Signed in?"
-node [shape=diamond]
+end [shape=doublecircle,style=filled,label="",width=.2,fillcolor=black]
 "Signed in?" [shape=diamond]
+start -> "Check session" -> "Signed in?"
+node [shape=diamond,style=filled]
 "Owns task?"
 "Open?"
 "All new fields valid?"
-node [shape=box]
+node [shape=box,style="rounded,filled"]
 "Signed in?" -> "Require login" [label="no"]
 "Signed in?" -> "Look up task and list" [label="yes"]
 "Look up task and list" -> "Owns task?"
