@@ -1,29 +1,59 @@
 digraph Stories {
- graph [rankdir=LR,bgcolor="transparent",nodesep=.10,pad=0.03,ranksep=.28]
+ graph [rankdir=LR,bgcolor="transparent",nodesep=.08,pad=0.03,ranksep=.28]
  node [fontname="DejaVu Sans",fontsize=13,style=filled,color="#42778A",fontcolor="#153452",height=.45]
  edge [fontname="DejaVu Sans",fontsize=12,color="#347075",fontcolor="#16465C",arrowsize=.7]
+ subgraph cluster_path5 {
+  sortv=6; margin=6; color="#D8E4EA"
+  role5 [shape=ellipse,label="Guest",fillcolor="#FFF0DC"]
+  item5 [shape=note,label="Action 4 signed out",fillcolor="#F1F7FB"]
+  app5 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result5 [shape=note,label="Login",fillcolor="#F1F7FB"]
+  role5 -> item5 [label="1. tries"]
+  item5 -> app5
+  app5 -> result5 [label="2. requires"]
+ }
+ subgraph cluster_path4 {
+  sortv=5; margin=6; color="#D8E4EA"
+  role4 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
+  item4 [shape=note,label="Another owner's name",fillcolor="#F1F7FB"]
+  app4 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result4 [shape=note,label="Separate personal list",fillcolor="#F1F7FB"]
+  role4 -> item4 [label="1. uses"]
+  item4 -> app4
+  app4 -> result4 [label="2. creates"]
+ }
+ subgraph cluster_path3 {
+  sortv=4; margin=6; color="#D8E4EA"
+  role3 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
+  item3 [shape=note,label="Own list name",fillcolor="#F1F7FB"]
+  app3 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
+  result3 [shape=note,label="Duplicate list",fillcolor="#F1F7FB"]
+  role3 -> item3 [label="1. reuses"]
+  item3 -> app3
+  app3 -> result3 [label="2. rejects"]
+ }
  subgraph cluster_path2 {
-  sortv=3; margin=9; color="#D8E4EA"
+  sortv=3; margin=6; color="#D8E4EA"
   role2 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
-  item2 [shape=note,label="Own list name",fillcolor="#F1F7FB"]
+  item2 [shape=note,label="Over 40 characters",fillcolor="#F1F7FB"]
   app2 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
-  result2 [shape=note,label="Duplicate list",fillcolor="#F1F7FB"]
-  role2 -> item2 [label="1. reuses"]
+  result2 [shape=note,label="Long name",fillcolor="#F1F7FB"]
+  role2 -> item2 [label="1. enters"]
   item2 -> app2
   app2 -> result2 [label="2. rejects"]
  }
  subgraph cluster_path1 {
-  sortv=2; margin=9; color="#D8E4EA"
+  sortv=2; margin=6; color="#D8E4EA"
   role1 [shape=ellipse,label="User",fillcolor="#FFF0DC"]
-  item1 [shape=note,label="Empty or long name",fillcolor="#F1F7FB"]
+  item1 [shape=note,label="Blank list name",fillcolor="#F1F7FB"]
   app1 [shape=ellipse,label="To Do",fillcolor="#FFF0DC"]
-  result1 [shape=note,label="Invalid list",fillcolor="#F1F7FB"]
+  result1 [shape=note,label="Empty name",fillcolor="#F1F7FB"]
   role1 -> item1 [label="1. enters"]
   item1 -> app1
   app1 -> result1 [label="2. rejects"]
  }
  subgraph cluster_path0 {
-  sortv=1; margin=9; color="#D8E4EA"
+  sortv=1; margin=6; color="#D8E4EA"
   role0 [shape=ellipse,label="User",fillcolor="#DCF3ED"]
   item0 [shape=note,label="New list",fillcolor="#F1F7FB"]
   app0 [shape=ellipse,label="To Do",fillcolor="#DCF3ED"]
