@@ -5,71 +5,44 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import todo.model.Account;
 import todo.model.Details;
-import todo.model.PasswordHash;
 import todo.model.Priority;
-import todo.model.Rules;
 import todo.model.Task;
 import todo.model.TaskList;
+import todo.repository.TaskListRepository;
+import todo.repository.TaskRepository;
 
 public final class Planner {
     public record Summary(TaskList list, long remaining) {}
     public record Late(String listName, Task task) {}
 
-    private final Map<String, Account> accounts = new LinkedHashMap<>();
-    private final Map<Long, TaskList> lists = new LinkedHashMap<>();
-    private final Map<Long, Task> tasks = new LinkedHashMap<>();
-    private Account current;
+    private final AuthService auth;
+    private final TaskListRepository lists;
+    private final TaskRepository tasks;
     private final Clock clock;
-    private long nextUser = 1;
-    private long nextList = 1;
-    private long nextTask = 1;
 
-    public Planner(Clock clock) {
+    public Planner(AuthService auth, TaskListRepository lists, TaskRepository tasks, Clock clock) {
+        this.auth = auth;
+        this.lists = lists;
+        this.tasks = tasks;
         this.clock = clock;
     }
 
-    private void requireGuest() {
-        if (current != null) {
-            throw new IllegalArgumentException("ابتدا خارج شوید");
-        }
-    }
-
     public void register(String name, String password) {
-        requireGuest();
-        String key = Rules.required(name, Integer.MAX_VALUE);
-        if (accounts.containsKey(key)) {
-            throw new IllegalArgumentException("نام کاربری تکراری است");
-        }
-        Account account = new Account(nextUser, key, PasswordHash.create(password));
-        accounts.put(key, account);
-        nextUser++;
+        auth.register(name, password);
     }
 
     public void login(String name, String password) {
-        requireGuest();
-        Account account = accounts.get(name.strip());
-        if (account == null || !account.password().matches(password)) {
-            throw new IllegalArgumentException("نام کاربری یا رمز عبور اشتباه است");
-        }
-        current = account;
+        auth.login(name, password);
     }
 
     public void logout() {
-        userId();
-        current = null;
+        auth.logout();
     }
 
     public long userId() {
-        if (current == null) {
-            throw new IllegalArgumentException("ابتدا وارد شوید");
-        }
-        return current.id();
+        return auth.userId();
     }
 
     private static IllegalArgumentException missing() {
@@ -78,30 +51,30 @@ public final class Planner {
 
     private List<TaskList> mine() {
         long owner = userId();
-        return lists.values().stream().filter(l -> l.ownerId() == owner).toList();
+        return lists.findAll(owner);
     }
 
     private TaskList ownedList(long id) {
         long owner = userId();
-        return Optional.ofNullable(lists.get(id)).filter(l -> l.ownerId() == owner)
+        return lists.find(id).filter(l -> l.ownerId() == owner)
                 .orElseThrow(Planner::missing);
     }
 
     public Task ownedTask(long id) {
         userId();
-        Task task = Optional.ofNullable(tasks.get(id)).orElseThrow(Planner::missing);
+        Task task = tasks.find(id).orElseThrow(Planner::missing);
         ownedList(task.listId());
         return task;
     }
 
     public long createList(String name) {
         long owner = userId();
-        TaskList list = new TaskList(nextList, owner, name);
+        TaskList list = new TaskList(lists.nextId(), owner, name);
         if (mine().stream().anyMatch(l -> l.name().equals(list.name()))) {
             throw new IllegalArgumentException("نام فهرست تکراری است");
         }
-        lists.put(list.id(), list);
-        return nextList++;
+        lists.save(list);
+        return list.id();
     }
 
     public List<Summary> summaries() {
@@ -118,16 +91,16 @@ public final class Planner {
 
     public List<Task> tasks(long listId) {
         ownedList(listId);
-        return tasks.values().stream().filter(t -> t.listId() == listId).toList();
+        return tasks.findAll(listId);
     }
 
     public long add(long listId, String title, String priority, String date) {
         ownedList(listId);
         Details details = parse(title, priority, date);
         details.validateDate(LocalDate.now(clock));
-        Task task = new Task(nextTask, listId, details, false);
-        tasks.put(task.id(), task);
-        return nextTask++;
+        Task task = new Task(tasks.nextId(), listId, details, false);
+        tasks.save(task);
+        return task.id();
     }
 
     /** Null leaves a field unchanged. An empty date explicitly clears it. */
@@ -142,7 +115,7 @@ public final class Planner {
             changed.validateDate(LocalDate.now(clock));
         }
         Task replacement = task.edit(changed);
-        tasks.put(id, replacement);
+        tasks.save(replacement);
     }
 
     private Details parse(String title, String priority, String date) {
@@ -165,7 +138,7 @@ public final class Planner {
 
     public void status(long id, boolean done) {
         Task replacement = ownedTask(id).changeStatus(done);
-        tasks.put(id, replacement);
+        tasks.save(replacement);
     }
 
     public void delete(long id, boolean confirmed) {
